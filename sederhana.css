@@ -1,0 +1,507 @@
+﻿/* --- Variabel Warna & Tema --- */
+:root {
+  /* Warna Primer & Aksen */
+  --primary: #0a74da; /* Biru profesional */
+  --danger: #d63333;   /* Merah peringatan/bahaya */
+  --success: #198754;  /* Hijau keberhasilan */
+  --gold: #ffd700;     /* Emas aksen premium */
+
+  /* Skala Abu-abu & Hitam */
+  --dark: #000000;     /* Hitam pekat */
+  --light: #ffffff;    /* Putih bersih */
+  --gray: #adb5bd;     /* Abu-abu terang untuk teks sekunder */
+  --border: #343a40;   /* Abu-abu sangat gelap untuk border */
+
+  /* Warna Latar Belakang */
+  --bg-dark: #111827; /* Latar belakang utama gelap */
+  --bg-secondary: #1f2937; /* Latar konten gelap */
+  --bg-card: #1a202c; /* Latar kartu/box gelap */
+}
+
+/* --- Reset Dasar & Pengaturan Global --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Mengubah model box model */
+  font-family: 'Segoe UI', Roboto, sans-serif; /* Font default */
+}
+
+body {
+  background-color: var(--bg-dark); /* Latar belakang utama */
+  color: var(--light); /* Teks default putih */
+}
+
+/* Animasi Fade untuk Transisi Halaman */
+.page { display: none; } /* Sembunyikan halaman secara default */
+.page.active { display: block; animation: fade 0.2s ease; } /* Tampilkan halaman aktif dengan animasi */
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Sidebar Navigasi --- */
+aside.sidebar {
+  position: fixed; /* Tetap di tempat saat scroll */
+  left: 0; top: 0; bottom: 0;
+  width: 260px; /* Lebar sidebar */
+  background: var(--dark); /* Latar hitam pekat */
+  padding: 24px;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.3); /* Bayangan sidebar */
+  z-index: 999; /* Pastikan di atas konten lain */
+}
+
+aside.sidebar h2 {
+  text-align: center;
+  margin-bottom: 32px;
+  color: var(--gold); /* Judul sidebar emas */
+  font-size: 1.5em;
+  letter-spacing: 1px;
+}
+
+.nav-menu {
+  list-style: none; /* Hapus bullet point */
+}
+
+.nav-item {
+  display: flex; /* Untuk align ikon dan teks */
+  align-items: center;
+  gap: 10px; /* Jarak ikon dan teks */
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, color 0.2s;
+  color: var(--gray); /* Teks navigasi abu-abu */
+}
+.nav-item:hover {
+  background: #212529; /* Warna hover abu-abu gelap */
+  transform: translateX(2px); /* Efek sedikit bergerak */
+  color: var(--light); /* Teks menjadi putih saat hover */
+}
+.nav-item.active {
+  background: var(--primary); /* Latar biru saat aktif */
+  color: var(--light); /* Teks putih saat aktif */
+  transform: translateX(2px);
+  font-weight: bold;
+}
+
+/* Styling khusus untuk item logout */
+.nav-item#logout-nav {
+  margin-top: 40px; /* Jarak lebih besar */
+  color: var(--danger); /* Teks merah */
+}
+.nav-item#logout-nav:hover, .nav-item#logout-nav.active {
+  background: var(--danger); /* Latar merah saat hover/aktif */
+  color: var(--light);
+}
+
+/* Badge Jumlah Item Keranjang */
+#cart-count {
+  background: var(--danger);
+  color: white;
+  border-radius: 10px;
+  padding: 2px 6px;
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* --- Konten Utama --- */
+main.main-content {
+  margin-left: 260px; /* Sesuaikan dengan lebar sidebar */
+  padding: 24px;
+  min-height: 100vh; /* Minimal setinggi viewport */
+  transition: margin-left 0.3s; /* Animasi jika sidebar berubah ukuran */
+  background-color: var(--bg-secondary); /* Latar konten */
+}
+
+/* --- Halaman Login --- */
+.login-container {
+  max-width: 400px;
+  margin: 80px auto; /* Tengah halaman */
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--bg-card); /* Latar kartu login */
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* Bayangan kartu */
+  text-align: center;
+}
+
+.login-card h1 {
+  color: var(--primary); /* Judul biru */
+  margin-bottom: 8px;
+  font-size: 2.5em;
+  font-weight: bold;
+}
+
+.login-card p {
+  color: var(--gray); /* Teks deskripsi abu-abu */
+  margin-bottom: 24px;
+  font-size: 1.1em;
+}
+
+/* Area pesan login (error/sukses) */
+#login-message {
+  margin-bottom: 16px;
+  padding: 12px;
+  border-radius: 6px;
+  display: none; /* Sembunyikan default */
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+.login-error-message { background: var(--danger); color: var(--light); }
+.login-success-message { background: var(--success); color: var(--light); }
+
+/* --- Form Input & Tombol --- */
+.form-group {
+  margin-bottom: 16px;
+  text-align: left;
+}
+.form-group label { /* Styling label (jika digunakan) */
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gray);
+    font-size: 0.9em;
+    font-weight: bold;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: var(--bg-card); /* Input gelap */
+  color: var(--light); /* Teks input putih */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary); /* Border biru saat fokus */
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.2); /* Efek focus biru */
+}
+.form-group input[type="password"] {
+    letter-spacing: 1px; /* Sedikit spasi antar karakter password */
+}
+
+/* Styling Tombol Umum */
+.btn {
+  display: inline-flex; /* Agar align ikon dan teks bekerja */
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover {
+    transform: translateY(-1px); /* Efek hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Warna Tombol Spesifik */
+.btn-blue { background: var(--primary); color: var(--light); }
+.btn-blue:hover { background: #0044cc; }
+
+.btn-success { background: var(--success); color: var(--light); }
+.btn-success:hover { background: #146c43; }
+
+.btn-danger { background: var(--danger); color: var(--light); }
+.btn-danger:hover { background: #8b0000; }
+
+.btn-secondary { background: var(--gray); color: var(--light); }
+.btn-secondary:hover { background: #868e96; }
+
+.btn-dark { background: var(--border); color: var(--light); }
+.btn-dark:hover { background: #454d55; }
+
+/* Tombol Lebar Penuh */
+.btn-fullwidth { width: 100%; }
+
+/* --- Header & Profil Pengguna --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--bg-card); /* Latar kartu untuk header */
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.header h1 {
+    font-size: 1.8em;
+    color: var(--primary); /* Judul header biru */
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.user-profile {
+  background: var(--bg-card);
+  padding: 10px 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  color: var(--gray);
+}
+.user-profile strong {
+  color: var(--light); /* Nama user putih */
+}
+
+/* --- Kartu Statistik --- */
+.stats-grid {
+  display: grid;
+  /* Grid responsif, min lebar 220px */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: var(--bg-card); /* Latar kartu statistik */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  border-left: 5px solid var(--primary); /* Border kiri biru */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-3px); /* Efek hover */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+.stat-card h3 {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 8px;
+  text-transform: uppercase; /* Teks kapital */
+  letter-spacing: 0.5px;
+}
+.stat-card div {
+  font-size: 28px; /* Ukuran font angka */
+  font-weight: bold;
+  color: var(--light); /* Teks angka putih */
+}
+
+/* Highlight khusus untuk kartu stok menipis */
+.stat-card.low-stock-highlight div {
+    color: var(--danger); /* Teks merah */
+}
+
+/* --- Layout Dashboard --- */
+.dashboard-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Dua kolom, konten utama lebih lebar */
+  gap: 20px;
+}
+
+.content-box, .form-section, .table-section {
+  background: var(--bg-card); /* Latar kartu */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  margin-bottom: 20px;
+}
+
+.content-box h3, .form-section h3, .table-section h3 {
+    font-size: 1.3em;
+    color: var(--primary); /* Judul bagian biru */
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* --- Tabel & Produk Grid --- */
+table {
+  width: 100%;
+  border-collapse: collapse; /* Gabungkan border sel */
+  margin-top: 16px;
+}
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border); /* Border bawah gelap */
+}
+th {
+  background: #2c3e50; /* Background header tabel */
+  font-weight: 600;
+  color: var(--light); /* Teks header putih */
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+tr:hover {
+  background: #2c3a47; /* Efek hover baris tabel */
+}
+
+/* Styling khusus untuk baris stok menipis di tabel */
+tr.low-stock-row {
+  background: rgba(214, 51, 51, 0.1) !important; /* Latar merah transparan */
+}
+tr.low-stock-row:hover {
+  background: rgba(214, 51, 51, 0.15) !important;
+}
+tr.low-stock-row td {
+    font-weight: bold; /* Teks tebal */
+    color: var(--danger); /* Teks merah */
+}
+
+/* Grid untuk kartu produk */
+.produk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.produk-card {
+  background: var(--bg-card);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.produk-card:hover {
+    transform: translateY(-3px); /* Efek hover */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.produk-card h4 {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--light); /* Teks putih */
+  font-weight: bold;
+}
+.produk-card p {
+  font-size: 13px;
+  color: var(--gray); /* Teks abu-abu */
+  margin: 4px 0;
+}
+.produk-card .price {
+    font-weight: bold;
+    color: var(--primary); /* Harga biru */
+}
+
+/* --- Keranjang & Struk --- */
+#cart-empty { /* Pesan keranjang kosong */
+  padding: 40px;
+  text-align: center;
+  color: var(--gray);
+  font-style: italic;
+}
+
+/* Tabel keranjang */
+#cart-table th, #cart-table td {
+  padding: 12px;
+  border: 1px solid var(--border);
+}
+#cart-table th {
+  background: #2c3e50; /* Header tabel abu-abu gelap */
+  font-weight: 600;
+  color: var(--light);
+}
+
+/* Ringkasan keranjang */
+#cart-summary {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+#cart-summary div {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  color: var(--gray);
+  font-size: 1.05em;
+}
+#cart-summary div strong {
+    color: var(--light); /* Nilai total putih */
+    font-weight: bold;
+}
+/* Styling khusus untuk label dan jumlah total */
+#cart-summary .total-label { font-size: 1.3em; color: var(--danger); }
+#cart-summary .total-amount { font-size: 1.4em; color: var(--danger); }
+
+/* Input diskon di keranjang */
+#cart-discount-input {
+    width: 60px;
+    padding: 6px;
+    background-color: var(--bg-secondary);
+    border-color: var(--gray);
+    color: var(--light);
+}
+
+/* Struk (Receipt) */
+#struk {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  white-space: pre-line; /* Penting untuk format struk */
+  font-family: 'Courier New', Courier, monospace; /* Font monospace */
+  font-size: 11pt;
+  border: 1px dashed var(--border); /* Border struk */
+}
+#struk h2, #struk h3 {
+    text-align: center;
+    font-size: 1.2em;
+    margin: 10px 0;
+    color: var(--primary); /* Judul struk biru */
+}
+#struk p {
+    margin: 4px 0;
+    color: var(--gray); /* Teks info struk abu-abu */
+}
+#struk table { margin-top: 10px; margin-bottom: 10px; }
+#struk th, #struk td { padding: 6px 8px; text-align: left; }
+#struk th { background: transparent; color: var(--light); font-weight: bold; }
+/* Styling khusus untuk baris total di struk */
+#struk .total-line {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    color: var(--light);
+}
+#struk .total-line span {
+    display: inline-block;
+    width: 150px; /* Lebar tetap untuk label */
+}
+/* Pesan terima kasih di struk */
+#struk .thank-you {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: var(--gold); /* Emas */
+}
+
+/* --- Utility Classes --- */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.hidden { display: none !important; }
+.error-message { color: var(--danger); font-size: 14px; font-weight: bold; margin-top: 10px;}
+.placeholder-text { color: var(--gray); font-style: italic; text-align: center; padding: 20px;}
+.section-divider { border: 0; height: 1px; background-color: var(--border); margin: 30px 0;}
+
+/* --- Responsif --- */
+@media(max-width: 768px) {
+  aside.sidebar { width: 200px; } /* Sidebar lebih sempit */
+  main.main-content { margin-left: 200px; padding: 16px; } /* Konten lebih sempit & padding kecil */
+  .dashboard-row { grid-template-columns: 1fr; } /* Kolom dashboard ditumpuk */
+  .login-container { margin: 40px auto; } /* Margin login lebih kecil */
+  .login-card { padding: 24px; }
+  .header { flex-direction: column; gap: 15px; text-align: center; } /* Header jadi vertikal */
+  .header h1 { font-size: 1.5em; }
+  .user-profile { font-size: 0.9em; }
+}
+
+@media(max-width: 480px) {
+    aside.sidebar { width: 180px; } /* Sidebar lebih sempit lagi */
+    main.main-content { margin-left: 180px; }
+    .stat-card div { font-size: 20px; } /* Angka statistik lebih kecil */
+    .btn { font-size: 13px; padding: 10px 12px; } /* Tombol lebih kecil */
+    .login-card { padding: 20px; }
+    .login-card h1 { font-size: 2em; } /* Judul login lebih kecil */
+}

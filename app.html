@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yuda POS — Aplikasi Kasir</title>
+  <!-- Menghubungkan file CSS utama -->
+  <link rel="stylesheet" href="sederhana.css">
+</head>
+<body>
+
+  <!-- Sidebar Menu Navigasi -->
+  <aside class="sidebar">
+    <h2>Yuda POS</h2>
+    <ul class="nav-menu">
+      <!-- Navigasi ke halaman Dashboard -->
+      <li class="nav-item" data-target="dashboard">🏠 Dashboard</li>
+      <!-- Navigasi ke halaman Statistik -->
+      <li class="nav-item" data-target="statistik">📊 Statistik</li>
+      <!-- Navigasi ke halaman Manajemen Produk -->
+      <li class="nav-item" data-target="produk">📦 Produk</li>
+      <!-- Navigasi ke halaman Pencarian Produk -->
+      <li class="nav-item" data-target="pencarian">🔎 Pencarian</li>
+      <!-- Navigasi ke halaman Kategori -->
+      <li class="nav-item" data-target="kategori">🗂️ Kategori</li>
+      <!-- Navigasi ke halaman Keranjang Belanja & Checkout -->
+      <!-- Menampilkan jumlah item di keranjang -->
+      <li class="nav-item" data-target="cart">🛒 Keranjang <span id="cart-count">0</span></li>
+      <!-- Navigasi ke halaman Riwayat Transaksi -->
+      <li class="nav-item" data-target="riwayat">📋 Riwayat Transaksi</li>
+      <!-- Tombol Logout -->
+      <li class="nav-item" data-target="logout">🚪 Keluar</li>
+    </ul>
+  </aside>
+
+  <!-- Konten Utama Aplikasi (Single Page Application) -->
+  <main class="main-content">
+
+    <!-- Halaman Login -->
+    <section id="page-login" class="page active"> <!-- Default aktif saat pertama buka -->
+      <div class="login-container">
+        <div class="login-card">
+          <h1>NEXORA</h1>
+          <p>Sistem Kasir Profesional</p>
+          <!-- Area untuk menampilkan pesan login (error/sukses) -->
+          <div id="login-message"></div>
+          <!-- Form Login -->
+          <form id="login-form">
+            <div class="form-group">
+              <!-- Input field Username -->
+              <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+              <!-- Input field Password -->
+              <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <!-- Tombol Submit Login -->
+            <button type="submit" class="btn btn-blue">MASUK</button>
+          </form>
+          <!-- Informasi kredensial dummy -->
+          <p class="info-bawah">Gunakan: <b>owner</b> / <b>Yudagagah05</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman Dashboard -->
+    <section id="page-dashboard" class="page">
+      <header class="header">
+        <div>
+          <!-- Judul Bagian & Tanggal Saat Ini -->
+          <h1>Ringkasan Penjualan</h1>
+          <p id="current-date">—</p>
+        </div>
+        <!-- Profil Pengguna yang Login -->
+        <div class="user-profile">Selamat Datang, <strong id="admin-name">Admin</strong></div>
+      </header>
+
+      <!-- Grid Statistik Cepat -->
+      <section class="stats-grid">
+        <!-- Kartu Statistik: Total Pendapatan -->
+        <div class="stat-card"><h3>Total Pendapatan</h3><div id="total-revenue">Rp 0</div></div>
+        <!-- Kartu Statistik: Jumlah Transaksi -->
+        <div class="stat-card"><h3>Jumlah Transaksi</h3><div id="total-transactions">0</div></div>
+        <!-- Kartu Statistik: Produk Terjual -->
+        <div class="stat-card"><h3>Produk Terjual</h3><div id="total-items-sold">0</div></div>
+        <!-- Kartu Statistik: Stok Menipis -->
+        <div class="stat-card"><h3>Stok Menipis (&lt;5)</h3><div id="low-stock-count">0</div></div>
+      </section>
+
+      <!-- Layout Dua Kolom: Produk Terlaris & Stok Menipis -->
+      <div class="dashboard-row">
+        <!-- Box Konten: Produk Terlaris -->
+        <div class="content-box">
+          <h3>Produk Terlaris</h3>
+          <!-- Tabel untuk menampilkan produk terlaris -->
+          <table><tbody id="best-seller-table"><tr><td colspan="4">Belum ada data</td></tr></tbody></table>
+        </div>
+        <!-- Box Konten: Stok Menipis -->
+        <div class="content-box">
+          <h3>Stok Menipis</h3>
+          <!-- List untuk menampilkan produk dengan stok menipis -->
+          <ul id="low-stock-list"><li>Belum ada peringatan</li></ul>
+          <!-- Tombol untuk navigasi ke halaman Produk -->
+          <button onclick="showPage('produk')" class="btn btn-gray">Lihat Inventaris</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman Statistik -->
+    <section id="page-statistik" class="page">
+      <div class="container">
+        <!-- Kartu Konten Statistik -->
+        <div class="card stat-dark">
+          <h2 style="text-align: center; color: #ffd700; margin-bottom: 30px;">📊 Statistik Penjualan</h2>
+
+          <!-- Grid Statistik Lebih Rinci -->
+          <div class="stats-grid-stat">
+            <div class="stat-card-dark">
+              <h3>Jumlah Transaksi</h3>
+              <div class="data-value" id="jumlah-transaksi">0</div>
+            </div>
+            <div class="stat-card-dark">
+              <h3>Total Pendapatan</h3>
+              <div class="data-value" id="total-pendapatan">Rp 0</div>
+            </div>
+            <div class="stat-card-dark">
+              <h3>Produk Terlaris</h3>
+              <div class="data-value" id="produk-terlaris">Belum ada data</div>
+            </div>
+          </div>
+
+          <!-- Bagian Stok Menipis di Statistik -->
+          <div>
+            <h3>Stok Menipis (&lt; 5)</h3>
+            <ul class="low-stock-list" id="stok-menipis-list">
+              <li>Belum ada data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman Produk (CRUD) -->
+    <section id="page-produk" class="page">
+      <div class="container">
+        <h1>Manajemen Produk</h1>
+        <!-- Bagian Form untuk Tambah/Edit Produk -->
+        <section class="form-section">
+          <h2 id="form-title">Tambah Produk Baru</h2>
+          <form id="product-form">
+            <!-- Input tersembunyi untuk ID produk saat mengedit -->
+            <input type="hidden" id="product-id">
+            <!-- Input Nama Produk -->
+            <input type="text" id="nama" placeholder="Nama Produk" required>
+            <!-- Input Kategori Produk -->
+            <input type="text" id="kategori" placeholder="Kategori" required>
+            <!-- Input Harga Produk -->
+            <input type="number" id="harga" placeholder="Harga" min="0" required>
+            <!-- Input Stok Produk -->
+            <input type="number" id="stok" placeholder="Stok" min="0" required>
+            <!-- Tombol Aksi Form -->
+            <div>
+              <button type="submit" class="btn btn-success">Simpan Produk</button>
+              <button type="button" id="btn-cancel" class="btn btn-secondary">Batal</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bagian Tabel Daftar Produk -->
+        <section class="table-section">
+          <h2>Daftar Produk</h2>
+          <!-- Input Pencarian Produk -->
+          <input type="text" id="search-input" placeholder="Cari produk...">
+          <!-- Tabel Produk -->
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <!-- Body tabel akan diisi oleh JavaScript -->
+            <tbody id="product-table-body"></tbody>
+          </table>
+        </section>
+      </div>
+    </section>
+
+    <!-- Halaman Pencarian Produk -->
+    <section id="page-pencarian" class="page">
+      <div class="container">
+        <h1>Pencarian Produk</h1>
+        <!-- Input untuk melakukan pencarian -->
+        <div class="search-box">
+          <input id="searchProduk" type="text" placeholder="Cari nama atau kategori...">
+        </div>
+        <!-- Grid untuk menampilkan hasil pencarian -->
+        <div class="produk-grid" id="produkGrid"></div>
+      </div>
+    </section>
+
+    <!-- Halaman Kategori (untuk filtering) -->
+    <section id="page-kategori" class="page">
+      <div class="container">
+        <h1>Filter Berdasarkan Kategori</h1>
+        <!-- Dropdown untuk memilih kategori -->
+        <select id="filterKategori">
+          <option value="">Semua Kategori</option>
+          <!-- Opsi akan ditambahkan oleh JavaScript -->
+        </select>
+        <!-- Grid untuk menampilkan produk berdasarkan kategori -->
+        <div class="produk-grid" id="kategoriGrid"></div>
+      </div>
+    </section>
+
+    <!-- Halaman Keranjang Belanja & Checkout -->
+    <section id="page-cart" class="page">
+      <div class="container">
+        <h1>🛒 Keranjang Belanja & Checkout</h1>
+
+        <!-- Pesan jika keranjang kosong -->
+        <div id="cart-empty" style="color:#6b7280; padding: 40px; text-align: center; font-size: 16px;">
+          Keranjang masih kosong. Silakan tambahkan produk terlebih dahulu.
+        </div>
+
+        <!-- Tabel Keranjang Belanja (disembunyikan jika kosong) -->
+        <table id="cart-table" style="width:100%; display:none; border-collapse:collapse; margin-top:16px; background:white; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+          <thead>
+            <tr style="background:#f8fafc; text-align:left;">
+              <th style="padding:12px;">Nama Produk</th>
+              <th style="padding:12px;">Harga Satuan</th>
+              <th style="padding:12px;">Jumlah</th>
+              <th style="padding:12px;">Subtotal</th>
+              <th style="padding:12px; text-align:center;">Aksi</th>
+            </tr>
+          </thead>
+          <!-- Body tabel akan diisi oleh JavaScript -->
+          <tbody id="cart-table-body"></tbody>
+        </table>
+
+        <!-- Ringkasan Pembayaran (disembunyikan jika keranjang kosong) -->
+        <div id="cart-summary" style="margin-top:24px; display:none; background:white; padding:20px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.1);">
+          <h3 style="margin-bottom:16px; color:#1e293b;">Ringkasan Pembayaran</h3>
+
+          <!-- Subtotal -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0; padding:6px 0; border-bottom:1px dashed #e2e8f0;">
+            <span>Subtotal:</span>
+            <strong id="cart-subtotal">Rp 0</strong>
+          </div>
+
+          <!-- Diskon -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0; padding:6px 0; border-bottom:1px dashed #e2e8f0;">
+            <span>Diskon (%):</span>
+            <div>
+              <!-- Input untuk persentase diskon -->
+              <input id="cart-discount" type="number" min="0" max="100" value="0" style="width:80px; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+              <!-- Tampilan jumlah diskon dalam Rupiah -->
+              <strong id="cart-discount-amount" style="margin-left:8px;">Rp 0</strong>
+            </div>
+          </div>
+
+          <!-- Pajak -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:10px 0; padding:6px 0; border-bottom:1px dashed #e2e8f0;">
+            <span>Pajak (11%):</span>
+            <strong id="cart-tax">Rp 0</strong>
+          </div>
+
+          <!-- Total Keseluruhan -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:16px 0; padding:10px 0; font-size:18px; font-weight:bold; color:#1e293b; border-top:2px solid #e2e8f0;">
+            <span>Total Bayar:</span>
+            <strong id="cart-total">Rp 0</strong>
+          </div>
+
+          <!-- Input Uang Diterima dari Pelanggan -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0;">
+            <span>Uang Diterima:</span>
+            <input id="uang-diterima" type="number" min="0" placeholder="Masukkan jumlah uang" style="width:200px; padding:8px; border:1px solid #cbd5e1; border-radius:4px; font-size:15px;">
+          </div>
+
+          <!-- Tampilan Kembalian -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin:12px 0; font-size:16px; font-weight:500;">
+            <span>Kembalian:</span>
+            <strong id="kembalian" style="color:#16a34a;">Rp 0</strong>
+          </div>
+
+          <!-- Tombol Aksi Checkout -->
+          <div style="margin-top:24px; display:flex; gap:12px;">
+            <!-- Tombol untuk memproses checkout -->
+            <button id="btn-checkout" style="padding:12px 20px; background:#16a34a; color:white; border:none; border-radius:6px; font-size:15px; font-weight:500; cursor:pointer; flex:1;">
+              ✅ Proses Checkout
+            </button>
+            <!-- Tombol untuk mencetak struk (hanya muncul setelah checkout) -->
+            <button id="btn-cetak-struk" style="padding:12px 20px; background:#2563eb; color:white; border:none; border-radius:6px; font-size:15px; font-weight:500; cursor:pointer; display:none; flex:1;">
+              🧾 Cetak Struk
+            </button>
+            <!-- Tombol untuk mengosongkan keranjang -->
+            <button id="btn-kosongkan" style="padding:12px 20px; background:#dc2626; color:white; border:none; border-radius:6px; font-size:15px; font-weight:500; cursor:pointer;">
+              🗑️ Kosongkan Keranjang
+            </button>
+          </div>
+        </div>
+
+        <!-- Area tersembunyi untuk menampung elemen struk cetak -->
+        <div id="area-cetak-struk" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Halaman Riwayat Transaksi -->
+    <section id="page-riwayat" class="page">
+      <div class="container">
+        <div class="card">
+          <h2>Riwayat Transaksi</h2>
+          <!-- Tombol untuk memuat ulang data riwayat -->
+          <button onclick="renderRiwayat()" class="btn btn-blue">Muat Riwayat</button>
+
+          <!-- Tabel untuk menampilkan riwayat transaksi -->
+          <table id="riwayatTable" style="width:100%; margin-top:20px; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th>ID Transaksi</th>
+                <th>Tanggal</th>
+                <th>Total</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <!-- Body tabel akan diisi oleh JavaScript -->
+            <tbody id="riwayatBody">
+              <tr>
+                <td colspan="4" style="text-align:center;">Belum ada riwayat transaksi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Menghubungkan file JavaScript utama -->
+  <!-- Pastikan urutan pemuatan JS benar, helper/auth/main biasanya di awal -->
+  <script src="kasir.js"></script>
+
+  <!-- Skrip inisialisasi untuk routing SPA -->
+  <script>
+    // Event listener saat seluruh konten HTML selesai dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      // Menambahkan event listener ke setiap item navigasi
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', () => {
+          // Mendapatkan target halaman dari atribut data-target
+          const target = item.getAttribute('data-target');
+          if (!target) return; // Jika tidak ada target, hentikan
+
+          // Handle aksi Logout secara khusus
+          if (target === 'logout') {
+            // Konfirmasi sebelum logout
+            if (confirm('Keluar dari aplikasi?')) {
+              // Panggil fungsi logout dari modul auth (jika ada)
+              if (window.auth && typeof window.auth.logout === 'function') window.auth.logout();
+              // Jika modul auth tidak ada, reload halaman sebagai fallback
+              else location.reload();
+            }
+            return; // Hentikan eksekusi setelah handle logout
+          }
+
+          // Mengatur class 'active' pada item navigasi yang diklik
+          document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+
+          // Memanggil fungsi showPage (dari kasir.js atau modul lain) untuk menampilkan halaman
+          if (typeof showPage === 'function') showPage(target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
