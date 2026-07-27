@@ -1,507 +1,1037 @@
-﻿/* --- Variabel Warna & Tema --- */
+﻿/* Simple CSS Reset & Base Styles */
 :root {
-  /* Warna Primer & Aksen */
-  --primary: #0a74da; /* Biru profesional */
-  --danger: #d63333;   /* Merah peringatan/bahaya */
-  --success: #198754;  /* Hijau keberhasilan */
-  --gold: #ffd700;     /* Emas aksen premium */
+  --color-primary: #007bff; /* Biru */
+  --color-primary-dark: #0056b3;
+  --color-secondary: #6c757d; /* Abu-abu Sekunder */
+  --color-success: #28a745; /* Hijau Sukses */
+  --color-danger: #dc3545; /* Merah Bahaya */
+  --color-warning: #ffc107; /* Kuning Peringatan */
+  --color-info: #17a2b8; /* Biru Info */
+  --color-light: #f8f9fa; /* Abu-abu Sangat Terang */
+  --color-dark: #343a40; /* Abu-abu Gelap */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-text: var(--color-dark);
+  --color-border: #dee2e6;
+  --color-background: #f4f6f9; /* Background Utama Aplikasi */
+  --sidebar-bg: #ffffff;
+  --sidebar-color: var(--color-text);
+  --main-bg: var(--color-background);
+  --card-bg: var(--color-white);
+  --font-family: 'Inter', sans-serif;
 
-  /* Skala Abu-abu & Hitam */
-  --dark: #000000;     /* Hitam pekat */
-  --light: #ffffff;    /* Putih bersih */
-  --gray: #adb5bd;     /* Abu-abu terang untuk teks sekunder */
-  --border: #343a40;   /* Abu-abu sangat gelap untuk border */
-
-  /* Warna Latar Belakang */
-  --bg-dark: #111827; /* Latar belakang utama gelap */
-  --bg-secondary: #1f2937; /* Latar konten gelap */
-  --bg-card: #1a202c; /* Latar kartu/box gelap */
+  --shadow-light: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-medium: 0 4px 15px rgba(0,0,0,0.1);
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.05);
 }
 
-/* --- Reset Dasar & Pengaturan Global --- */
 * {
   margin: 0;
   padding: 0;
-  box-sizing: border-box; /* Mengubah model box model */
-  font-family: 'Segoe UI', Roboto, sans-serif; /* Font default */
+  box-sizing: border-box;
 }
 
 body {
-  background-color: var(--bg-dark); /* Latar belakang utama */
-  color: var(--light); /* Teks default putih */
+  font-family: var(--font-family);
+  background-color: var(--main-bg);
+  color: var(--color-text);
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden; /* Mencegah scroll pada body utama */
 }
 
-/* Animasi Fade untuk Transisi Halaman */
-.page { display: none; } /* Sembunyikan halaman secara default */
-.page.active { display: block; animation: fade 0.2s ease; } /* Tampilkan halaman aktif dengan animasi */
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-
-/* --- Sidebar Navigasi --- */
-aside.sidebar {
-  position: fixed; /* Tetap di tempat saat scroll */
-  left: 0; top: 0; bottom: 0;
-  width: 260px; /* Lebar sidebar */
-  background: var(--dark); /* Latar hitam pekat */
-  padding: 24px;
-  box-shadow: 2px 0 8px rgba(0,0,0,0.3); /* Bayangan sidebar */
-  z-index: 999; /* Pastikan di atas konten lain */
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-medium);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  border-right: 1px solid var(--color-border);
 }
 
-aside.sidebar h2 {
+.sidebar-header {
+  padding: 20px;
   text-align: center;
-  margin-bottom: 32px;
-  color: var(--gold); /* Judul sidebar emas */
-  font-size: 1.5em;
-  letter-spacing: 1px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-header .logo-placeholder {
+  width: 35px;
+  height: 35px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.sidebar-header h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
 .nav-menu {
-  list-style: none; /* Hapus bullet point */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
 }
 
 .nav-item {
-  display: flex; /* Untuk align ikon dan teks */
-  align-items: center;
-  gap: 10px; /* Jarak ikon dan teks */
-  padding: 12px 16px;
-  margin-bottom: 8px;
-  border-radius: 6px;
+  padding: 15px 20px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s, color 0.2s;
-  color: var(--gray); /* Teks navigasi abu-abu */
-}
-.nav-item:hover {
-  background: #212529; /* Warna hover abu-abu gelap */
-  transform: translateX(2px); /* Efek sedikit bergerak */
-  color: var(--light); /* Teks menjadi putih saat hover */
-}
-.nav-item.active {
-  background: var(--primary); /* Latar biru saat aktif */
-  color: var(--light); /* Teks putih saat aktif */
-  transform: translateX(2px);
-  font-weight: bold;
-}
-
-/* Styling khusus untuk item logout */
-.nav-item#logout-nav {
-  margin-top: 40px; /* Jarak lebih besar */
-  color: var(--danger); /* Teks merah */
-}
-.nav-item#logout-nav:hover, .nav-item#logout-nav.active {
-  background: var(--danger); /* Latar merah saat hover/aktif */
-  color: var(--light);
-}
-
-/* Badge Jumlah Item Keranjang */
-#cart-count {
-  background: var(--danger);
-  color: white;
-  border-radius: 10px;
-  padding: 2px 6px;
-  margin-left: 6px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-/* --- Konten Utama --- */
-main.main-content {
-  margin-left: 260px; /* Sesuaikan dengan lebar sidebar */
-  padding: 24px;
-  min-height: 100vh; /* Minimal setinggi viewport */
-  transition: margin-left 0.3s; /* Animasi jika sidebar berubah ukuran */
-  background-color: var(--bg-secondary); /* Latar konten */
-}
-
-/* --- Halaman Login --- */
-.login-container {
-  max-width: 400px;
-  margin: 80px auto; /* Tengah halaman */
-  padding: 20px;
-}
-
-.login-card {
-  background: var(--bg-card); /* Latar kartu login */
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.3); /* Bayangan kartu */
-  text-align: center;
-}
-
-.login-card h1 {
-  color: var(--primary); /* Judul biru */
-  margin-bottom: 8px;
-  font-size: 2.5em;
-  font-weight: bold;
-}
-
-.login-card p {
-  color: var(--gray); /* Teks deskripsi abu-abu */
-  margin-bottom: 24px;
-  font-size: 1.1em;
-}
-
-/* Area pesan login (error/sukses) */
-#login-message {
-  margin-bottom: 16px;
-  padding: 12px;
-  border-radius: 6px;
-  display: none; /* Sembunyikan default */
-  font-size: 14px;
-  font-weight: bold;
-  text-align: center;
-}
-.login-error-message { background: var(--danger); color: var(--light); }
-.login-success-message { background: var(--success); color: var(--light); }
-
-/* --- Form Input & Tombol --- */
-.form-group {
-  margin-bottom: 16px;
-  text-align: left;
-}
-.form-group label { /* Styling label (jika digunakan) */
-    display: block;
-    margin-bottom: 8px;
-    color: var(--gray);
-    font-size: 0.9em;
-    font-weight: bold;
-}
-.form-group input, .form-group select {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 14px;
-  background-color: var(--bg-card); /* Input gelap */
-  color: var(--light); /* Teks input putih */
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.form-group input:focus, .form-group select:focus {
-  border-color: var(--primary); /* Border biru saat fokus */
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.2); /* Efek focus biru */
-}
-.form-group input[type="password"] {
-    letter-spacing: 1px; /* Sedikit spasi antar karakter password */
-}
-
-/* Styling Tombol Umum */
-.btn {
-  display: inline-flex; /* Agar align ikon dan teks bekerja */
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+  border-left: 4px solid transparent;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 6px;
-  font-size: 14px;
+  gap: 12px;
+  font-size: 1rem;
   font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-}
-.btn:hover {
-    transform: translateY(-1px); /* Efek hover */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
-/* Warna Tombol Spesifik */
-.btn-blue { background: var(--primary); color: var(--light); }
-.btn-blue:hover { background: #0044cc; }
+.nav-item:hover {
+  background-color: var(--color-light);
+  padding-left: 25px;
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-primary);
+}
 
-.btn-success { background: var(--success); color: var(--light); }
-.btn-success:hover { background: #146c43; }
+.nav-item.active {
+  background-color: var(--color-light);
+  border-left: 4px solid var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 600;
+}
 
-.btn-danger { background: var(--danger); color: var(--light); }
-.btn-danger:hover { background: #8b0000; }
+.nav-item span {
+  margin-left: auto; /* Pushes count to the right */
+  background-color: var(--color-danger);
+  color: var(--color-white);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
 
-.btn-secondary { background: var(--gray); color: var(--light); }
-.btn-secondary:hover { background: #868e96; }
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
 
-.btn-dark { background: var(--border); color: var(--light); }
-.btn-dark:hover { background: #454d55; }
+.user-profile-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--color-border);
+}
 
-/* Tombol Lebar Penuh */
-.btn-fullwidth { width: 100%; }
+.avatar-sidebar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
 
-/* --- Header & Profil Pengguna --- */
+.user-profile-sidebar span {
+    font-weight: 500;
+    color: var(--color-secondary);
+}
+
+/* Main Content Area */
+.main-content {
+  flex-grow: 1;
+  margin-left: 260px; /* Same width as sidebar */
+  padding: 30px;
+  background-color: var(--main-bg);
+  overflow-y: auto; /* Allow content to scroll */
+  height: 100vh;
+}
+
+/* Page Styling */
+.page {
+  display: none; /* Hidden by default */
+  width: 100%;
+  height: 100%;
+}
+
+.page.active {
+  display: block; /* Show the active page */
+}
+
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 24px;
-  padding: 16px 20px;
-  background: var(--bg-card); /* Latar kartu untuk header */
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
 }
+
 .header h1 {
-    font-size: 1.8em;
-    color: var(--primary); /* Judul header biru */
-    font-weight: bold;
-    letter-spacing: 0.5px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.date-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+  margin-top: 5px;
 }
 
 .user-profile {
-  background: var(--bg-card);
-  padding: 10px 16px;
-  border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  color: var(--gray);
-}
-.user-profile strong {
-  color: var(--light); /* Nama user putih */
+  font-size: 0.95rem;
+  color: var(--color-secondary);
 }
 
-/* --- Kartu Statistik --- */
+.user-profile strong {
+  color: var(--color-dark);
+  font-weight: 600;
+}
+
+/* Stats Grid */
 .stats-grid {
   display: grid;
-  /* Grid responsif, min lebar 220px */
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 25px;
+  margin-bottom: 30px;
 }
 
 .stat-card {
-  background: var(--bg-card); /* Latar kartu statistik */
+  background-color: var(--card-bg);
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  border-left: 5px solid var(--primary); /* Border kiri biru */
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  border-left: 5px solid var(--color-primary);
 }
-.stat-card:hover {
-    transform: translateY(-3px); /* Efek hover */
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-}
+
 .stat-card h3 {
-  font-size: 14px;
-  color: var(--gray);
-  margin-bottom: 8px;
-  text-transform: uppercase; /* Teks kapital */
-  letter-spacing: 0.5px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+  margin-bottom: 10px;
 }
+
 .stat-card div {
-  font-size: 28px; /* Ukuran font angka */
-  font-weight: bold;
-  color: var(--light); /* Teks angka putih */
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--color-dark);
 }
 
-/* Highlight khusus untuk kartu stok menipis */
-.stat-card.low-stock-highlight div {
-    color: var(--danger); /* Teks merah */
-}
-
-/* --- Layout Dashboard --- */
+/* Dashboard Row Layout */
 .dashboard-row {
   display: grid;
-  grid-template-columns: 2fr 1fr; /* Dua kolom, konten utama lebih lebar */
-  gap: 20px;
+  grid-template-columns: 2fr 1fr; /* 2/3 and 1/3 */
+  gap: 30px;
+  margin-top: 20px;
 }
 
-.content-box, .form-section, .table-section {
-  background: var(--bg-card); /* Latar kartu */
-  padding: 20px;
+.content-box {
+  background-color: var(--card-bg);
+  padding: 25px;
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
 }
 
-.content-box h3, .form-section h3, .table-section h3 {
-    font-size: 1.3em;
-    color: var(--primary); /* Judul bagian biru */
-    border-bottom: 2px solid var(--primary);
-    padding-bottom: 10px;
+.content-box h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 10px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.data-table thead th {
+  background-color: var(--color-light);
+  font-weight: 600;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #f9fafc; /* Slightly different for readability */
+}
+
+.data-table tbody tr:hover {
+  background-color: #f0f4f8;
+}
+
+.mini-table th, .mini-table td {
+  padding: 8px 12px;
+}
+
+.mini-table .hidden-thead { /* For tables where header isn't visually needed */
+    display: none;
+}
+
+.data-table .actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.btn-primary, .btn-blue {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+.btn-primary:hover, .btn-blue:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+  background-color: var(--color-light);
+  color: var(--color-dark);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover {
+  background-color: var(--color-border);
+}
+
+.btn-success {
+  background-color: var(--color-success);
+  color: var(--color-white);
+}
+.btn-success:hover {
+  background-color: #218838;
+}
+
+.btn-danger, .btn-danger-outline {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+.btn-danger-outline {
+    background-color: transparent;
+    color: var(--color-danger);
+    border: 1px solid var(--color-danger);
+}
+.btn-danger:hover, .btn-danger-outline:hover {
+  background-color: #c82333;
+}
+.btn-danger-outline:hover {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+.btn-warning {
+  background-color: var(--color-warning);
+  color: var(--color-dark);
+}
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-small {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* Forms & Inputs */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  font-size: 1rem;
+  font-family: var(--font-family);
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+/* Login Page Specific Styles */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--color-primary); /* Background primary for login page */
+  background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-info) 100%);
+}
+
+.login-card {
+  background-color: var(--color-white);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-medium);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-card h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 5px;
+}
+
+.login-card p {
+  color: var(--color-secondary);
+  margin-bottom: 30px;
+}
+
+#login-message {
+  margin-bottom: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: 500;
+  display: none; /* Hidden by default */
+}
+
+#login-message.error {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: var(--color-danger);
+}
+
+#login-message.success {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: var(--color-success);
+}
+
+.info-bawah {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+}
+
+/* Container for content pages */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* Card Component */
+.card {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 30px;
+}
+
+.card h1, .card h2 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+.card h2 {
+    font-size: 1.4rem;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 15px;
 }
 
-/* --- Tabel & Produk Grid --- */
-table {
-  width: 100%;
-  border-collapse: collapse; /* Gabungkan border sel */
-  margin-top: 16px;
+/* Stats Page Specific */
+.stats-grid-stat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
 }
-th, td {
-  padding: 12px;
-  text-align: left;
-  border-bottom: 1px solid var(--border); /* Border bawah gelap */
+
+.stat-card-dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  border-left: 5px solid var(--color-warning); /* Aksen Kuning */
 }
-th {
-  background: #2c3e50; /* Background header tabel */
+
+.stat-card-dark h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.stat-card-dark .data-value {
+  font-size: 1.8rem;
   font-weight: 600;
-  color: var(--light); /* Teks header putih */
-  text-transform: uppercase;
-  font-size: 0.9em;
-}
-tr:hover {
-  background: #2c3a47; /* Efek hover baris tabel */
 }
 
-/* Styling khusus untuk baris stok menipis di tabel */
-tr.low-stock-row {
-  background: rgba(214, 51, 51, 0.1) !important; /* Latar merah transparan */
-}
-tr.low-stock-row:hover {
-  background: rgba(214, 51, 51, 0.15) !important;
-}
-tr.low-stock-row td {
-    font-weight: bold; /* Teks tebal */
-    color: var(--danger); /* Teks merah */
+.low-stock-list-dark {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  color: var(--color-warning); /* Warna teks untuk stok menipis */
+  font-weight: 500;
 }
 
-/* Grid untuk kartu produk */
+.low-stock-list-dark li {
+  margin-bottom: 8px;
+}
+
+/* Product Management Page Specific */
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-title {
+  color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+#product-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two columns for form fields */
+  gap: 20px;
+  align-items: end; /* Align items to the bottom */
+}
+
+#product-form .form-group {
+  margin-bottom: 0; /* Remove default margin, handled by grid gap */
+}
+
+#product-form label {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+#product-form input {
+  padding: 10px;
+}
+
+.form-actions {
+  grid-column: 1 / -1; /* Span across all columns */
+  text-align: right;
+  margin-top: 10px; /* Add some space above buttons */
+}
+
+.form-actions button {
+  margin-left: 10px;
+}
+
+.search-input-table {
+    max-width: 300px;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.search-filter-wrapper {
+    margin-bottom: 15px;
+}
+
+/* Product Search & Category Page */
+.search-box {
+  margin-bottom: 30px;
+}
+
+.search-input-page {
+  width: 100%;
+  padding: 15px;
+  font-size: 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-light);
+}
+
 .produk-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 25px;
 }
 
-.produk-card {
-  background: var(--bg-card);
-  padding: 12px;
+.product-card {
+  background-color: var(--card-bg);
+  padding: 20px;
   border-radius: 8px;
-  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.produk-card:hover {
-    transform: translateY(-3px); /* Efek hover */
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
 }
-.produk-card h4 {
+
+.product-card img {
+  max-width: 100%;
+  height: 150px; /* Fixed height for consistency */
+  object-fit: cover; /* Cover the area, might crop */
+  border-radius: 5px;
+  margin-bottom: 15px;
+  background-color: var(--color-light); /* Placeholder background */
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
   margin-bottom: 8px;
-  font-size: 14px;
-  color: var(--light); /* Teks putih */
-  font-weight: bold;
-}
-.produk-card p {
-  font-size: 13px;
-  color: var(--gray); /* Teks abu-abu */
-  margin: 4px 0;
-}
-.produk-card .price {
-    font-weight: bold;
-    color: var(--primary); /* Harga biru */
-}
-
-/* --- Keranjang & Struk --- */
-#cart-empty { /* Pesan keranjang kosong */
-  padding: 40px;
-  text-align: center;
-  color: var(--gray);
-  font-style: italic;
-}
-
-/* Tabel keranjang */
-#cart-table th, #cart-table td {
-  padding: 12px;
-  border: 1px solid var(--border);
-}
-#cart-table th {
-  background: #2c3e50; /* Header tabel abu-abu gelap */
+  color: var(--color-dark);
   font-weight: 600;
-  color: var(--light);
 }
 
-/* Ringkasan keranjang */
-#cart-summary {
-  background: var(--bg-card);
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+.product-card p {
+  font-size: 0.9rem;
+  color: var(--color-secondary);
+  margin-bottom: 15px;
 }
-#cart-summary div {
+
+.product-card .price {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: 15px;
+}
+
+.product-card .stock {
+    font-size: 0.85rem;
+    color: var(--color-secondary);
+    margin-bottom: 15px;
+}
+
+.product-card .stock.low {
+    color: var(--color-warning);
+    font-weight: 500;
+}
+
+.product-card .add-to-cart-btn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  margin-top: auto; /* Pushes button to the bottom */
+}
+
+.product-card .add-to-cart-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.select-filter {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid var(--color-border);
+    font-size: 1rem;
+    min-width: 200px;
+    margin-right: 10px;
+}
+
+.label-select {
+    font-weight: 500;
+    color: var(--color-secondary);
+    margin-right: 10px;
+}
+
+/* Cart Page Specific */
+#cart-empty-message {
+  text-align: center;
+  padding: 40px;
+  color: var(--color-secondary);
+  font-size: 1.1rem;
+}
+
+#cart-table-wrapper {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  overflow-x: auto; /* Allow horizontal scrolling on small screens */
+}
+
+.cart-summary {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-card);
+  margin-top: 25px;
+}
+
+.summary-item {
   display: flex;
   justify-content: space-between;
-  margin: 10px 0;
-  color: var(--gray);
-  font-size: 1.05em;
-}
-#cart-summary div strong {
-    color: var(--light); /* Nilai total putih */
-    font-weight: bold;
-}
-/* Styling khusus untuk label dan jumlah total */
-#cart-summary .total-label { font-size: 1.3em; color: var(--danger); }
-#cart-summary .total-amount { font-size: 1.4em; color: var(--danger); }
-
-/* Input diskon di keranjang */
-#cart-discount-input {
-    width: 60px;
-    padding: 6px;
-    background-color: var(--bg-secondary);
-    border-color: var(--gray);
-    color: var(--light);
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--color-border);
 }
 
-/* Struk (Receipt) */
-#struk {
-  background: var(--bg-card);
-  padding: 20px;
+.summary-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.summary-item span {
+  color: var(--color-secondary);
+}
+
+.summary-item strong {
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.summary-item .discount-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary-item .discount-input input {
+  width: 70px;
+  padding: 6px 8px;
+  text-align: right;
+  font-size: 0.9rem;
+}
+.summary-item .discount-input span {
+    font-weight: 500;
+    color: var(--color-secondary);
+}
+
+.summary-item.total {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid var(--color-dark);
+}
+.summary-item.total strong {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 15px 0;
+}
+
+.payment-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.payment-section .form-group {
+    margin-bottom: 15px;
+}
+
+.payment-section input {
+    font-size: 1rem;
+}
+
+.change-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-dark);
+}
+
+.change-display strong {
+    color: var(--color-success); /* Kembalian warna hijau */
+}
+
+.cart-actions {
+  margin-top: 30px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap; /* Allow buttons to wrap on smaller screens */
+}
+
+.cart-actions .btn {
+    flex: 1; /* Make buttons take equal space */
+    min-width: 180px; /* Minimum width before wrapping */
+}
+
+/* History Page Specific */
+.table-responsive {
+  overflow-x: auto;
+}
+
+/* Modals */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1100;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  padding-top: 60px; /* Spacing from top */
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 5% auto; /* 5% from the top and centered */
+  padding: 30px;
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  white-space: pre-line; /* Penting untuk format struk */
-  font-family: 'Courier New', Courier, monospace; /* Font monospace */
-  font-size: 11pt;
-  border: 1px dashed var(--border); /* Border struk */
-}
-#struk h2, #struk h3 {
-    text-align: center;
-    font-size: 1.2em;
-    margin: 10px 0;
-    color: var(--primary); /* Judul struk biru */
-}
-#struk p {
-    margin: 4px 0;
-    color: var(--gray); /* Teks info struk abu-abu */
-}
-#struk table { margin-top: 10px; margin-bottom: 10px; }
-#struk th, #struk td { padding: 6px 8px; text-align: left; }
-#struk th { background: transparent; color: var(--light); font-weight: bold; }
-/* Styling khusus untuk baris total di struk */
-#struk .total-line {
-    font-weight: bold;
-    font-size: 1.1em;
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--border);
-    color: var(--light);
-}
-#struk .total-line span {
-    display: inline-block;
-    width: 150px; /* Lebar tetap untuk label */
-}
-/* Pesan terima kasih di struk */
-#struk .thank-you {
-    text-align: center;
-    margin-top: 20px;
-    font-weight: bold;
-    color: var(--gold); /* Emas */
+  width: 80%;
+  max-width: 600px;
+  position: relative;
+  box-shadow: var(--shadow-medium);
 }
 
-/* --- Utility Classes --- */
-.text-center { text-align: center; }
-.text-right { text-align: right; }
-.hidden { display: none !important; }
-.error-message { color: var(--danger); font-size: 14px; font-weight: bold; margin-top: 10px;}
-.placeholder-text { color: var(--gray); font-style: italic; text-align: center; padding: 20px;}
-.section-divider { border: 0; height: 1px; background-color: var(--border); margin: 30px 0;}
-
-/* --- Responsif --- */
-@media(max-width: 768px) {
-  aside.sidebar { width: 200px; } /* Sidebar lebih sempit */
-  main.main-content { margin-left: 200px; padding: 16px; } /* Konten lebih sempit & padding kecil */
-  .dashboard-row { grid-template-columns: 1fr; } /* Kolom dashboard ditumpuk */
-  .login-container { margin: 40px auto; } /* Margin login lebih kecil */
-  .login-card { padding: 24px; }
-  .header { flex-direction: column; gap: 15px; text-align: center; } /* Header jadi vertikal */
-  .header h1 { font-size: 1.5em; }
-  .user-profile { font-size: 0.9em; }
+.close-button {
+  color: var(--color-secondary);
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-@media(max-width: 480px) {
-    aside.sidebar { width: 180px; } /* Sidebar lebih sempit lagi */
-    main.main-content { margin-left: 180px; }
-    .stat-card div { font-size: 20px; } /* Angka statistik lebih kecil */
-    .btn { font-size: 13px; padding: 10px 12px; } /* Tombol lebih kecil */
-    .login-card { padding: 20px; }
-    .login-card h1 { font-size: 2em; } /* Judul login lebih kecil */
+.close-button:hover,
+.close-button:focus {
+  color: var(--color-danger);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+.modal-content p {
+    margin-bottom: 10px;
+}
+.modal-content strong {
+    font-weight: 600;
+}
+
+/* Utility Classes */
+.mt-4 { margin-top: 24px !important; }
+.mb-4 { margin-bottom: 24px !important; }
+.p-4 { padding: 24px !important; }
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+.text-primary { color: var(--color-primary) !important; }
+.text-danger { color: var(--color-danger) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+  .main-content {
+    margin-left: 200px;
+    padding: 20px;
+  }
+  .nav-item {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+  .header h1 {
+      font-size: 1.5rem;
+  }
+  .stats-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .dashboard-row {
+      grid-template-columns: 1fr; /* Stack boxes vertically */
+  }
+  .login-card {
+      max-width: 350px;
+      padding: 30px;
+  }
+  .modal-content {
+      width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column; /* Stack sidebar and content vertically */
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    box-shadow: none;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    z-index: 1000;
+  }
+  .sidebar-header, .sidebar-footer {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding: 10px 15px;
+  }
+  .nav-menu {
+      display: flex;
+      overflow-x: auto; /* Allow horizontal scrolling for nav items */
+      white-space: nowrap;
+      border-top: 1px solid var(--color-border);
+      padding-bottom: 5px;
+  }
+  .nav-item {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    padding: 12px 15px;
+    flex-shrink: 0; /* Prevent shrinking */
+  }
+  .nav-item.active {
+    border-left: none;
+    border-bottom: 3px solid var(--color-primary);
+    padding-left: 15px;
+  }
+  .nav-item:hover {
+      padding-left: 15px;
+      border-left: none;
+      border-bottom: 3px solid var(--color-primary);
+  }
+  .sidebar-footer {
+      display: none; /* Hide footer in mobile view for space */
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 15px;
+    padding-bottom: 80px; /* Add padding at bottom for potential floating buttons */
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .user-profile {
+      margin-top: 10px;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr; /* Stack stats cards */
+  }
+  #product-form {
+      grid-template-columns: 1fr; /* Stack form fields */
+  }
+  .form-actions {
+      text-align: center;
+  }
+  .form-actions button {
+      margin: 5px 0;
+      width: calc(50% - 5px); /* Two buttons side-by-side */
+  }
+  .form-actions button:first-child {
+      margin-right: 5px;
+  }
+  .form-actions button:last-child {
+      margin-left: 5px;
+  }
+  .cart-actions .btn {
+      flex: none; /* Disable flex grow */
+      width: 100%; /* Full width */
+  }
+  .summary-item .discount-input {
+      flex-direction: column;
+      align-items: flex-end;
+  }
+  .summary-item .discount-input input {
+      margin-bottom: 5px;
+  }
+  .change-display, .summary-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+  }
+  .summary-item.total {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+  }
+  .summary-item.total strong {
+      font-size: 1.3rem;
+  }
+  .table-responsive {
+    border: 1px solid var(--color-border); /* Add border for better table visibility */
+    border-radius: 8px;
+  }
+  .data-table th, .data-table td {
+      padding: 10px 8px;
+      font-size: 0.9rem;
+  }
+  .modal-content {
+      width: 95%;
+      padding: 20px;
+  }
+  .close-button {
+      font-size: 1.7rem;
+      top: 10px;
+      right: 15px;
+  }
 }
